@@ -2,6 +2,8 @@
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CONFIG="${1:-release}"
+# The app and Sparkle are in the package only with NUMLEX_APP=1 (Package.swift).
+export NUMLEX_APP=1
 APP_NAME="Numlex"
 BUNDLE_ID="com.numlex.app"
 # The packaged app embeds Sparkle.framework in Contents/Frameworks, so the

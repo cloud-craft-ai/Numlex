@@ -19,16 +19,19 @@ let testingFlags: [String] = testingFrameworks.map { ["-F", $0, "-framework", "T
 let testingSwiftSettings: [SwiftSetting] = testingFlags.isEmpty ? [] : [.unsafeFlags(testingFlags)]
 let testingLinkerSettings: [LinkerSetting] = testingFlags.isEmpty ? [] : [.unsafeFlags(testingFlags)]
 
+// The engine stands alone: a package that depends on NumlexCore resolves no Sparkle and builds no app. The app and its
+// updater are added only when NUMLEX_APP=1 (Scripts/build-app.sh sets it; so does `NUMLEX_APP=1 swift build`).
+let withApp = ProcessInfo.processInfo.environment["NUMLEX_APP"] == "1"
+
 let package = Package(
     name: "Numlex",
     platforms: [
         .macOS("26.0")
     ],
-    products: [
-        .executable(name: "Numlex", targets: ["NumlexApp"]),
+    products: (withApp ? [.executable(name: "Numlex", targets: ["NumlexApp"])] : []) + [
         .library(name: "NumlexCore", targets: ["NumlexCore"]),
     ],
-    dependencies: [
+    dependencies: !withApp ? [] : [
         // Secure in-app updates. Pinned to the exact stable release the
         // update contract was written against (no beta).
         // The binary target is Sparkle's official
@@ -47,6 +50,7 @@ let package = Package(
                 .copy("Resources/NumlexTax")
             ]
         ),
+    ] + (!withApp ? [] : [
         .executableTarget(
             name: "NumlexApp",
             dependencies: [
@@ -67,6 +71,7 @@ let package = Package(
                 .copy("Resources/AppIconLightPreview.png"),
             ]
         ),
+    ]) + [
         // Shared, portable test cases (no test-framework dependency).
         .target(
             name: "NumlexTestKit",

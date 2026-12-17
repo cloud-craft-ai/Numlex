@@ -91,9 +91,8 @@ public struct TimezoneCatalog: Sendable {
             guard let base else { continue }
             let direct = base.appendingPathComponent("NumlexTimezones")
             if FileManager.default.fileExists(atPath: direct.path) { return direct }
-            let nested = base.appendingPathComponent("Numlex_NumlexCore.bundle")
-                .appendingPathComponent("NumlexTimezones")
-            if FileManager.default.fileExists(atPath: nested.path) { return nested }
+            let bundle = base.appendingPathComponent("Numlex_NumlexCore.bundle")
+            if let nested = ResourceLocator.datasetDirectory(named: "NumlexTimezones", in: bundle) { return nested }
         }
         return nil
     }

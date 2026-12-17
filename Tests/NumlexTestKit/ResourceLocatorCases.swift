@@ -250,7 +250,8 @@ public let resourceLocatorCases: [EngineCase] = [
         let copy = root.appendingPathComponent(ResourceLocator.coreBundleName)
         try FileManager.default.copyItem(at: real, to: copy)
         // Corrupt the income-tax dataset in the copy only.
-        let victim = copy.appendingPathComponent("NumlexIncomeTax/income-tax.json")
+        let victim = (ResourceLocator.datasetDirectory(named: "NumlexIncomeTax", in: copy)
+            ?? copy.appendingPathComponent("NumlexIncomeTax")).appendingPathComponent("income-tax.json")
         guard FileManager.default.fileExists(atPath: victim.path) else {
             throw CaseFailure(message: "income-tax dataset missing from the built bundle",
                               location: "ResourceLocator")

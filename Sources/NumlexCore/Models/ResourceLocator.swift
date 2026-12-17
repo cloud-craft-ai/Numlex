@@ -94,12 +94,14 @@ public enum ResourceLocator {
         in bundleURL: URL,
         fileManager: FileManager = .default
     ) -> URL? {
-        let url = bundleURL.appendingPathComponent(name)
-        var isDirectory = ObjCBool(false)
-        guard fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory),
-              isDirectory.boolValue
-        else { return nil }
-        return url
+        // A flat bundle (SwiftPM's legacy build) or a macOS bundle with Contents/Resources (Swift Build, the default
+        // since Xcode 26's toolchain, and Xcode itself when an app embeds NumlexCore).
+        for url in [bundleURL.appendingPathComponent(name),
+                    bundleURL.appendingPathComponent("Contents/Resources").appendingPathComponent(name)] {
+            var isDirectory = ObjCBool(false)
+            if fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue { return url }
+        }
+        return nil
     }
 
     // MARK: production convenience (process bases)

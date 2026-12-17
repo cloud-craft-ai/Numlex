@@ -166,7 +166,7 @@ func typedTable(_ env: TypedEnv) -> [String: TypedScalar] {
 
 private func tryEvaluateCleaned(_ line: String, variables: [String: Double],
                              context: NumberFormatContext = .legacy) -> Double? {
-    guard !MeaningfulWords.present(in: line, variables: variables) else { return nil }
+    guard !QuestionMode.wholeInput, !MeaningfulWords.present(in: line, variables: variables) else { return nil }
     // Replace unknown words with empty
     var cleaned = line
     if let regex = wordPattern {
@@ -566,6 +566,19 @@ func evalLineTyped(_ line: String,
     // `Location unavailable` line.
     if let gq = GeoQueryParse.parse(line, context: context) {
         return evalGeoLine(gq, geo: geo, decimalPlaces: decimalPlaces, context: context)
+    }
+    // cloud-craft-ai fork: the everyday phrases a launcher is asked (days
+    // between dates, relative days, calendar facts, rounding, compound
+    // units, magnitudes in words, money across currencies or at a rate).
+    if !BooleanLogic.hasAssignment(line),
+       let everyday = EverydayPhraseLane.tryLine(line, rates: rates, now: now, calendar: calendar, evaluate: { text, r in
+           var scratch = env
+           return evalLineTyped(text, env: &scratch, rates: r, decimalPlaces: decimalPlaces,
+                                now: now, calendar: calendar, weather: weather, geo: geo,
+                                context: context, unitContext: unitContext, preferences: preferences,
+                                financial: financial, random: random, localUnits: localUnits)
+       }) {
+        return everyday
     }
     // Everyday wording (`square root of 25`, `20 divided by 4`) is the
     // notation spelled in words: the same pipeline answers the notation.

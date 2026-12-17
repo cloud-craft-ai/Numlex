@@ -226,7 +226,7 @@ struct AnswerColumnView: View {
             // r85: DMS answers are not token sources — no outline.
             return false
         case .blank, .skip, .title, .date, .dateTime, .timestamp,
-             .timecode, .frameCount, .brokenToken, .error:
+             .timecode, .frameCount, .weekday, .brokenToken, .error:
             return false
         }
     }
@@ -1092,6 +1092,11 @@ struct AnswerColumnView: View {
             case .frameCount(let frames):
                 // temporal Task 4: the grouped frame count.
                 Text(AnswerDisplay.framesText(frames, context: numberContext))
+                    .font(palette.swiftUIFont(fontSize))
+                    .foregroundStyle(Color(nsColor: Design.baseText))
+                    .lineLimit(1)
+            case .weekday(let day):
+                Text(AnswerDisplay.weekdayText(day) ?? "")
                     .font(palette.swiftUIFont(fontSize))
                     .foregroundStyle(Color(nsColor: Design.baseText))
                     .lineLimit(1)

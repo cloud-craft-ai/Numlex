@@ -64,7 +64,7 @@ public enum SheetFooterTotal {
             return Double(v)
         case .variableInt(_, let v, _):
             return Double(v)
-        case .clock, .laptime, .dateTime, .timestamp, .timecode, .frameCount:
+        case .clock, .laptime, .dateTime, .timestamp, .timecode, .frameCount, .weekday:
             // Temporal values are never numeric: they never enter a total.
             return nil
         case .blank, .skip, .title, .boolean, .date, .location, .dms,

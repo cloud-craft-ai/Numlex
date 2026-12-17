@@ -424,4 +424,9 @@ struct EngineTests {
     func robustnessCase(`case`: EngineCase) throws {
         try `case`.body()
     }
+
+    @Test(arguments: questionCases)
+    func questionCase(`case`: EngineCase) throws {
+        try `case`.body()
+    }
 }

@@ -299,6 +299,12 @@ public enum AnswerDisplay {
         L10n.t("token.line", language: language).replacingOccurrences(of: "{n}", with: "\(line)")
     }
 
+    /// "Saturday", in English like the engine's other words.
+    public static func weekdayText(_ day: Int) -> String? {
+        let names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+        return (1...7).contains(day) ? names[day - 1] : nil
+    }
+
     public static func text(for result: LineResult, decimalPlaces: Int) -> String? {
         text(for: result, decimalPlaces: decimalPlaces, context: .legacy)
     }
@@ -488,6 +494,8 @@ public enum AnswerDisplay {
             return TimecodeLane.text(frames: frames, fps: fps)
         case .frameCount(let frames):
             return TimecodeLane.framesText(frames, context: context)
+        case .weekday(let day):
+            return weekdayText(day)
         case .brokenToken(let line):
             return "Line \(line)"
         case .error(let msg):
@@ -564,7 +572,7 @@ public enum AnswerDisplay {
             return nil
         case .blank, .skip, .title, .brokenToken, .date, .location, .dms, .error:
             return nil
-        case .dateTime, .timestamp, .timecode, .frameCount:
+        case .dateTime, .timestamp, .timecode, .frameCount, .weekday, .weekday:
             // temporal Task 2/4: date-time/epoch/timecode rows have no
             // number notation.
             return nil
@@ -641,7 +649,7 @@ public enum AnswerDisplay {
             // Copy Answer and Delete Line only: a clock has no decimals to
             // round and no notation to choose.
             return Menu(showsActions: true, showsRounding: false)
-        case .timecode, .frameCount:
+        case .timecode, .frameCount, .weekday, .weekday:
             // temporal Task 4: timecode/frame rows are Copy/Delete only.
             return Menu(showsActions: true, showsRounding: false)
         case .error(let msg):
@@ -692,7 +700,7 @@ public enum AnswerDisplay {
             // r85: coordinate and DMS answers are Copy/Delete only.
             return Menu(showsActions: true, showsRounding: false)
         case .money, .date, .brokenToken, .dateTime, .timestamp,
-             .timecode, .frameCount:
+             .timecode, .frameCount, .weekday:
             return Menu(showsActions: true, showsRounding: false)
         }
     }

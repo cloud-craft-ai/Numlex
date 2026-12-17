@@ -242,7 +242,7 @@ public enum SyntaxClassifier {
                 // to/in, date).
                 isMath = true
                 spans = timestampSpans(line, context: context)
-            case .timecode, .frameCount:
+            case .timecode, .frameCount, .weekday:
                 // temporal Task 4: timecode/frame rows paint their numbers
                 // and fps/frames vocabulary.
                 isMath = true

@@ -106,7 +106,7 @@ public enum PreviousAnswerPlan {
         case .location, .dms: return false
         // temporal Task 2/4: date-time/epoch/timecode rows are temporal
         // text, never numeric operands for the previous-answer chain.
-        case .dateTime, .timestamp, .timecode, .frameCount: return false
+        case .dateTime, .timestamp, .timecode, .frameCount, .weekday: return false
         case .blank, .skip, .title, .date, .brokenToken, .error: return false
         }
     }

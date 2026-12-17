@@ -320,6 +320,8 @@ public enum LineResult: Equatable, Sendable {
     /// and copies with the regional grouping and the canonical `frames`
     /// label; never numeric, never in a total, never a token operand.
     case frameCount(frames: Int64)
+    /// A day of the week (1 = Sunday, as `Calendar` counts), from "weekday on March 9, 2024" (cloud-craft-ai fork).
+    case weekday(Int)
     case error(message: String)
 }
 

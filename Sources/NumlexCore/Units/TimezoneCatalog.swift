@@ -80,6 +80,7 @@ public struct TimezoneCatalog: Sendable {
     /// The committed resource directory as it exists in the build products
     /// (used by the tests; `embedded()` uses the SwiftPM bundle accessor).
     public static var builtResourceDirectory: URL? {
+        if let found = ResourceLocator.coreDatasetDirectory(named: "NumlexTimezones") { return found }
         let candidates = [
             Bundle.main.resourceURL,
             URL(fileURLWithPath: FileManager.default.currentDirectoryPath)

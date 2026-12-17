@@ -36,6 +36,8 @@ import Foundation
 /// injected base URLs, so the packaged, SwiftPM-root, sibling, and
 /// direct layouts are testable with temporary directories and no
 /// process globals.
+private final class ResourceBundleAnchor {}
+
 public enum ResourceLocator {
     /// The name of the SwiftPM-generated bundle carrying the NumlexCore
     /// resources.
@@ -125,6 +127,11 @@ public enum ResourceLocator {
         add(mainBundle.bundleURL)
         add(mainBundle.bundleURL.appendingPathComponent("Contents/MacOS"))
         add(URL(fileURLWithPath: fileManager.currentDirectoryPath))
+        // NumlexCore linked into another bundle (a test bundle, a plug-in): the resource bundle sits beside it, as
+        // Xcode builds it.
+        let own = Bundle(for: ResourceBundleAnchor.self)
+        add(own.resourceURL)
+        add(own.bundleURL.deletingLastPathComponent())
         return out
     }
 
